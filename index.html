@@ -1,0 +1,392 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotazione Costellazioni Circumpolari - San Giorgio del Sannio</title>
+    <style>
+        :root {
+            --bg-color: #0b0e14;
+            --card-bg: #121824;
+            --text-color: #e0e6ed;
+            --title-color: #4da6ff;
+            --sub-color: #8a9ba8;
+            --border-color: #2a364f;
+            --btn-bg: #2196F3;
+            --btn-hover: #1e88e5;
+            --accent-box: #1a2332;
+            --highlight: #ffca28;
+            --img-filter: none;
+        }
+
+        /* Modalità Luce Rossa (Night Vision) */
+        body.red-mode {
+            --bg-color: #050000;
+            --card-bg: #120000;
+            --text-color: #ff3333;
+            --title-color: #ff0000;
+            --sub-color: #cc0000;
+            --border-color: #4a0000;
+            --btn-bg: #8b0000;
+            --btn-hover: #b20000;
+            --accent-box: #220000;
+            --highlight: #ff6666;
+            --img-filter: sepia(100%) hue-rotate(300deg) saturate(600%) contrast(120%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        h1 {
+            color: var(--title-color);
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: var(--sub-color);
+            font-size: 0.9em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .sky-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Ritaglio per nascondere la barra delle date */
+        .img-crop-container {
+            width: 650px;
+            height: 480px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: #000;
+        }
+
+        .img-crop-container img {
+            width: 108%;
+            height: 114%;
+            margin-top: -6%;
+            margin-left: -4%;
+            object-fit: cover;
+            filter: var(--img-filter);
+            transition: filter 0.3s;
+        }
+
+        .controls {
+            margin-top: 15px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            background: var(--btn-bg);
+            color: white;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9em;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: var(--btn-hover);
+        }
+
+        button.active {
+            outline: 2px solid var(--highlight);
+        }
+
+        .info-card {
+            flex: 1;
+            min-width: 320px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            border-left: 4px solid var(--title-color);
+            border-top: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .month-title {
+            color: var(--title-color);
+            font-size: 1.6em;
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .direction-box {
+            background: var(--accent-box);
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .direction-box strong {
+            color: var(--highlight);
+        }
+
+        .credit-text {
+            font-size: 0.8em;
+            color: var(--sub-color);
+            font-style: italic;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--accent-box);
+        }
+
+        ul {
+            padding-left: 20px;
+            line-height: 1.6;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            margin-top: auto;
+            padding-top: 30px;
+            padding-bottom: 10px;
+            color: var(--sub-color);
+            font-size: 0.9em;
+            text-align: center;
+            width: 100%;
+            border-top: 1px solid var(--accent-box);
+        }
+
+        .signature {
+            color: var(--title-color);
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* Adattamento Mobile */
+        @media (max-width: 700px) {
+            .img-crop-container {
+                width: 90vw;
+                height: 66vw;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Rotazione Mese per Mese del Cielo Circumpolare</h1>
+    <div class="subtitle">Visuale verso NORD da San Giorgio del Sannio (BN) — Ore 22:00</div>
+
+    <div class="container">
+        <!-- Visualizzatore Immagine -->
+        <div class="sky-card">
+            <div class="img-crop-container">
+                <img id="sky-img" src="" alt="Mappa stellare">
+            </div>
+
+            <div class="controls">
+                <button onclick="changeMonth(-1)">&#9664; Mese Prec.</button>
+                <button id="play-btn" onclick="togglePlay(2500)">▶ Play</button>
+                <button id="fast-btn" onclick="togglePlay(300)">⚡ Rotazione Rapida</button>
+                <button onclick="changeMonth(1)">Mese Succ. &#9654;</button>
+                <button id="red-btn" onclick="toggleRedLight()" style="background-color: #aa0000;">🔴 Luce Rossa</button>
+            </div>
+        </div>
+
+        <!-- Riquadro Informazioni -->
+        <div class="info-card">
+            <h2 id="month-name" class="month-title">Gennaio</h2>
+            <div class="direction-box">
+                Posizione Orsa Maggiore: <strong id="orsa-pos">In Basso ad Est</strong>
+            </div>
+            <div id="description"></div>
+            <div class="credit-text">
+                * Immagini del cielo stellato generate con <strong>Stellarium Planetarium</strong>.
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Realizzato con l'I.A. su progetto di <span class="signature">Idolo Tedesco (idolo58-Instagram)</span>. San Giorgio del Sannio
+    </footer>
+
+    <script>
+        const imageSources = [
+            '01_gennaio.png',
+            '02_febbraio.png',
+            '03_marzo.png',
+            '04_aprile.png',
+            '05_maggio.png',
+            '06_giugno.png',
+            '07_luglio.png',
+            '08_agosto.png',
+            '09_settembre.png',
+            '10_ottobre.png',
+            '11_novembre.png',
+            '12_dicembre.png'
+        ];
+
+        const monthsData = [
+            {
+                name: "Gennaio",
+                orsaPos: "In Basso ad Est (In salita)",
+                desc: "<ul><li><strong>Orsa Maggiore:</strong> Si trova ad Est/Nord-Est, con il manico rivolto in basso.</li><li><strong>Cassiopea:</strong> Ben visibile in alto a Ovest/Nord-Ovest con la forma a 'W'.</li><li><strong>Dragone:</strong> Si estende tra l'Orsa Maggiore e l'Orsa Minore.</li></ul>"
+            },
+            {
+                name: "Febbraio",
+                orsaPos: "Est (A mezza altezza)",
+                desc: "<ul><li><strong>Orsa Maggiore:</strong> Sale verticalmente ad Est. Dubhe e Merak puntano verso la Polare sulla sinistra.</li><li><strong>Cassiopea:</strong> Si abbassa verso Ovest/Nord-Ovest.</li></ul>"
+            },
+            {
+                name: "Marzo",
+                orsaPos: "Alto - Nord-Est",
+                desc: "<ul><li><strong>Orsa Maggiore:</strong> Sale molto alta nel cielo di Nord-Est, quasi capovolta.</li><li><strong>Cassiopea:</strong> Bassa a Nord-Ovest, a forma di 'M'.</li></ul>"
+            },
+            {
+                name: "Aprile",
+                orsaPos: "Zenit / In Alto (Culminazione)",
+                desc: "<ul><li><strong>Orsa Maggiore:</strong> Raggiunge il punto più alto sopra la testa (rovesciata).</li><li><strong>Cassiopea:</strong> Sfiora l'orizzonte Nord nel suo punto più basso.</li></ul>"
+            },
+            {
+                name: "Maggio",
+                orsaPos: "Alto - Nord-Ovest",
+                desc: "<ul><li><strong>Orsa Maggiore:</strong> Inizia la discesa verso Ovest con il manico in alto.</li><li><strong>Cassiopea:</strong> Inizia a risalire a Nord-Est.</li></ul>"
+            },
+            {
+                name: "Giugno",
+                orsaPos: "Ovest (A mezza altezza)",
+                desc: "<ul><li><strong>Orsa Maggiore:</strong> Visibile ad Ovest, orientata verticalmente per il manico.</li><li><strong>Cassiopea:</strong> Risale a Nord-Est.</li></ul>"
+            },
+            {
+                name: "Luglio",
+                orsaPos: "Basso - Nord-Ovest",
+                desc: "<ul><li><strong>Orsa Maggiore:</strong> Si abbassa verso l'orizzonte di Nord-Ovest.</li><li><strong>Cassiopea:</strong> Ben visibile ad Est/Nord-Est.</li></ul>"
+            },
+            {
+                name: "Agosto",
+                orsaPos: "Nord / In Basso",
+                desc: "<ul><li><strong>Orsa Maggiore:</strong> Bassa sull'orizzonte Nord ma sempre visibile.</li><li><strong>Cassiopea:</strong> Sale in alto nel cielo di Nord-Est.</li></ul>"
+            },
+            {
+                name: "Settembre",
+                orsaPos: "Basso - Nord",
+                desc: "<ul><li><strong>Orsa Maggiore:</strong> Rasenta l'orizzonte Nord.</li><li><strong>Cassiopea:</strong> Raggiunge il punto più alto nel cielo.</li></ul>"
+            },
+            {
+                name: "Ottobre",
+                orsaPos: "Basso - Nord-Est",
+                desc: "<ul><li><strong>Cassiopea:</strong> In alta culminazione sopra la Polare.</li><li><strong>Orsa Maggiore:</strong> Inizia la lenta risalita da Nord-Est.</li></ul>"
+            },
+            {
+                name: "Novembre",
+                orsaPos: "In Basso ad Est",
+                desc: "<ul><li><strong>Orsa Maggiore:</strong> Inizia la risalita ad Est.</li><li><strong>Cassiopea:</strong> Inizia a scendere verso Ovest.</li></ul>"
+            },
+            {
+                name: "Dicembre",
+                orsaPos: "Basso - Est",
+                desc: "<ul><li><strong>Orsa Maggiore:</strong> Visibile ad Est con il manico in basso.</li><li><strong>Cassiopea:</strong> A mezza altezza a Ovest.</li></ul>"
+            }
+        ];
+
+        let currentMonth = 0;
+        let isPlaying = false;
+        let currentSpeed = 0;
+        let timer = null;
+
+        function updateView() {
+            const data = monthsData[currentMonth];
+            document.getElementById('sky-img').src = imageSources[currentMonth];
+            document.getElementById('month-name').innerText = data.name;
+            document.getElementById('orsa-pos').innerText = data.orsaPos;
+            document.getElementById('description').innerHTML = data.desc;
+        }
+
+        function changeMonth(step) {
+            currentMonth = (currentMonth + step + 12) % 12;
+            updateView();
+        }
+
+        function togglePlay(speed) {
+            const playBtn = document.getElementById('play-btn');
+            const fastBtn = document.getElementById('fast-btn');
+
+            if (isPlaying && currentSpeed === speed) {
+                clearInterval(timer);
+                isPlaying = false;
+                playBtn.innerText = "▶ Play";
+                fastBtn.innerText = "⚡ Rotazione Rapida";
+                playBtn.classList.remove('active');
+                fastBtn.classList.remove('active');
+            } else {
+                clearInterval(timer);
+                isPlaying = true;
+                currentSpeed = speed;
+
+                playBtn.classList.remove('active');
+                fastBtn.classList.remove('active');
+
+                if (speed === 300) {
+                    fastBtn.innerText = "⏸ Pausa";
+                    playBtn.innerText = "▶ Play";
+                    fastBtn.classList.add('active');
+                } else {
+                    playBtn.innerText = "⏸ Pausa";
+                    fastBtn.innerText = "⚡ Rotazione Rapida";
+                    playBtn.classList.add('active');
+                }
+
+                timer = setInterval(() => { changeMonth(1); }, speed);
+            }
+        }
+
+        function toggleRedLight() {
+            document.body.classList.toggle('red-mode');
+            const redBtn = document.getElementById('red-btn');
+            if (document.body.classList.contains('red-mode')) {
+                redBtn.innerText = "⚪ Luce Normale";
+            } else {
+                redBtn.innerText = "🔴 Luce Rossa";
+            }
+        }
+
+        updateView();
+    </script>
+</body>
+</html>
